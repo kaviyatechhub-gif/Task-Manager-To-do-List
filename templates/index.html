@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- 🟢 Add Task Form (place this ABOVE the table) -->
+<form method="POST" action="/add" class="d-flex mb-3">
+    <input type="text" name="title" class="form-control me-2" placeholder="Enter new task" required>
+    <input type="datetime-local" name="due_date" class="form-control me-2">
+    <button type="submit" class="btn btn-success">Add Task</button>
+</form>
+
+<!-- 🟣 Task List Table -->
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Task</th>
+            <th>Status</th>
+            <th>Due Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for task in tasks %}
+        <tr>
+            <td>{{ task[0] }}</td>
+            <td>{{ task[1] }}</td>
+            <td>
+                {% if task[2] == 'Pending' %}
+                    <span class="badge bg-warning text-dark">{{ task[2] }}</span>
+                {% else %}
+                    <span class="badge bg-success">{{ task[2] }}</span>
+                {% endif %}
+            </td>
+            <td>{{ task[3] or '—' }}</td>
+            <td>
+                <a href="/toggle/{{ task[0] }}" class="btn btn-info btn-sm">
+                    {% if task[2] == 'Pending' %}Mark Complete{% else %}Mark Pending{% endif %}
+                </a>
+                <a href="/edit/{{ task[0] }}" class="btn btn-warning btn-sm">Edit</a>
+                <a href="/delete/{{ task[0] }}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
